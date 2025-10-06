@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>¿Quieres salir conmigo?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #000;
+      overflow: hidden;
+    }
+
+    /* Estrellas de fondo */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    #container {
+      text-align: center;
+      color: #fff;
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      text-shadow: 0 0 20px #ff3399, 0 0 40px #ff66cc;
+      animation: pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { text-shadow: 0 0 10px #ff3399, 0 0 20px #ff66cc; }
+      to { text-shadow: 0 0 30px #ff99ff, 0 0 60px #ff3399; }
+    }
+
+    .btn {
+      padding: 15px 30px;
+      margin: 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+    }
+
+    #yesBtn {
+      background: #28a745;
+      box-shadow: 0 0 20px #28a745, 0 0 40px #00ff66;
+    }
+
+    #noBtn {
+      background: #dc3545;
+      position: relative;
+      box-shadow: 0 0 20px #ff0033, 0 0 40px #ff6666;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    #message {
+      margin-top: 20px;
+      padding-top: 90px;
+      font-size: 40px;
+      font-weight: bold;
+      color: #ffcccc;
+      text-shadow: 0 0 10px #ff3399, 0 0 20px #ff66cc;
+    }
+
+    #finalMessage {
+      font-size: 3em;
+      font-weight: bold;
+      background: linear-gradient(45deg, #ff0047, #ffeb3b, #00e5ff, #8e2de2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s infinite;
+      text-shadow: 0 0 20px #fff, 0 0 40px #ff3399;
+      margin-top: 20px;
+    }
+
+    @keyframes shine {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(2); }
+      100% { filter: brightness(1); }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff66cc;
+      font-size: 24px;
+      animation: float 6s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-700px); opacity: 0; }
+    }
+
+    .firework {
+      position: absolute;
+      border-radius: 50%;
+      animation: explode 1.5s ease-out forwards;
+      box-shadow: 0 0 10px #fff;
+      z-index: 3;
+    }
+
+    @keyframes explode {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Contenedor de estrellas -->
+  <div id="stars"></div>
+
+  <div id="container">
+    <h1>¿Quieres salir conmigo? 🌌💖</h1>
+    <button id="yesBtn" class="btn">Sí 💘</button>
+    <button id="noBtn" class="btn">No 💔</button>
+    <div id="message"></div>
+    <div id="finalMessage"></div>
+  </div>
+
+  <!-- Música -->
+  <audio id="bgMusic" loop>
+    <source src="bochi.mp3" type="audio/mpeg">
+    Tu navegador no soporta el audio.
+  </audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+    const finalMessage = document.getElementById("finalMessage");
+    const bgMusic = document.getElementById("bgMusic");
+    const starsContainer = document.getElementById("stars");
+
+    const frasesNo = [
+      "¿Segura? 🤔","Piénsalo un tantito... 😏","Te arrepentirás, te lo aseguro 😜",
+      "Quizás quisiste decir SÍ... 😉","Vamos, di que sí ❤️","No me rompas el cora 💔🥺",
+      "Mira que no acepto un no 🚫😂","Ya te vi sonreír, di que sí 😍","Si dices que no, me pongo triste 😢",
+      "No seas malit@, di que sí 🥰","Un sí tuyo alegra mi día 🌞","No huyas de tu destino 😏",
+      "Yo sé que quieres decir que sí 👀","Si dices que no, te mando 1000 memes 🙃",
+      "¿De verdad quieres romper mi corazoncito? 💔","No lo pienses tanto, ¡di que sí! 🥳",
+      "Si dices que no, me pondré a llorar en 4K 😭","Tu SÍ puede cambiar el mundo 💘",
+      "La opción correcta siempre es SÍ ✅","Mejor di que sí, no hay escapatoria 😎💘"
+    ];
+    let index = 0;
+
+    // Generar estrellas
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      const size = Math.random() * 3 + "px";
+      star.style.width = size;
+      star.style.height = size;
+      star.style.top = Math.random() * window.innerHeight + "px";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.animationDuration = (1 + Math.random() * 2) + "s";
+      starsContainer.appendChild(star);
+    }
+
+    // Activar música al primer clic
+    document.addEventListener("click", () => {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(err => console.log("Autoplay bloqueado:", err));
+      }
+    });
+
+    noBtn.addEventListener("click", () => {
+      if (index < frasesNo.length - 1) {
+        message.textContent = frasesNo[index];
+        index++;
+        moverBoton();
+      } else {
+        message.textContent = frasesNo[frasesNo.length - 1];
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.textContent = "";
+      finalMessage.textContent = "¡Sabía que dirías que sí! 😍💘 Eres la persona más bonita del mundo 🌹✨";
+
+      // corazones flotando
+      for (let i = 0; i < 40; i++) {
+        setTimeout(() => crearCorazon(), i * 200);
+      }
+
+      // fuegos artificiales
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => crearFuegoArtificial(), i * 500);
+      }
+    });
+
+    function moverBoton() {
+      const x = Math.floor(Math.random() * 200) - 100;
+      const y = Math.floor(Math.random() * 200) - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      heart.style.fontSize = (20 + Math.random() * 40) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    function crearFuegoArtificial() {
+      const firework = document.createElement("div");
+      firework.classList.add("firework");
+      firework.style.width = firework.style.height = "10px";
+      firework.style.left = Math.random() * window.innerWidth + "px";
+      firework.style.top = Math.random() * window.innerHeight + "px";
+      firework.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+      document.body.appendChild(firework);
+
+      setTimeout(() => {
+        firework.remove();
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
